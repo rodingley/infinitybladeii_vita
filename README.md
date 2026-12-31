@@ -26,7 +26,7 @@ What is different from the phone version:
 
 ## Download and install
 
-Get `InfinityBladeII_Vita_v1.0.zip` from the [Releases](../../releases) page. Its `README.txt` has the full step-by-step install guide. You need a PS Vita or PS TV with homebrew (3.60 to 3.74), taiHEN and VitaShell. Tested on a PCH-1000 with 3.65. In short:
+Get `InfinityBladeII_Vita_v1.0.1.zip` from the [Releases](../../releases) page. Its `README.txt` has the full step-by-step install guide. You need a PS Vita or PS TV with homebrew (3.60 to 3.74), taiHEN and VitaShell. Tested on a PCH-1000 with 3.65. In short:
 
 1. Copy the newest `kubridge.skprx`, from [bythos14's page](https://github.com/bythos14/kubridge/releases), to `ur0:tai/`, add `ur0:tai/kubridge.skprx` under `*KERNEL` in `ur0:tai/config.txt` and restart the Vita.
 2. Have `libshacccg.suprx` in `ur0:data/` (the ShaRKBR33D app puts it there).
@@ -56,7 +56,7 @@ The manual and the trophies are inside `InfinityBladeII.vpk`: there is nothing e
 
 On a Vita set to O for OK, X and O swap in menus.
 
-### Known limits in 1.0
+### Known limits in 1.0.1
 
 - Loading screens are long, up to about 13 seconds.
 
@@ -72,13 +72,13 @@ Progress is saved in `ux0:data/InfinityBladeII/Documents/` and the options in `u
 
 ## Building from source
 
-You need [VitaSDK](https://vitasdk.org) in its softfp version (`sdk-vita_softfp-snapshot` in [vitasdk/autobuilds](https://github.com/vitasdk/autobuilds/releases)), as the game's code is softfp, and `InfinityBladeII_Vita_v1.0_relink.zip` from the [Releases](../../releases) page, unpacked. It has the iOS loader as a library (its source is not published), the other libraries the port links and vitaGL's source.
+You need [VitaSDK](https://vitasdk.org) in its softfp version (`sdk-vita_softfp-snapshot` in [vitasdk/autobuilds](https://github.com/vitasdk/autobuilds/releases)), as the game's code is softfp, and `InfinityBladeII_Vita_v1.0.1_relink.zip` from the [Releases](../../releases) page, unpacked. It has the iOS loader as a library (its source is not published), the other libraries the port links and vitaGL's source.
 
 ```
 export VITASDK=$HOME/vitasdk
 export PATH=$VITASDK/bin:$PATH
 mkdir build && cd build
-cmake -DIOSLOADER_DIR=$HOME/InfinityBladeII_Vita_v1.0_relink ..
+cmake -DIOSLOADER_DIR=$HOME/InfinityBladeII_Vita_v1.0.1_relink ..
 make
 ```
 
@@ -138,6 +138,6 @@ If you are a rights holder and have a concern about this project, please open an
 - kubridge by TheOfficialFloW and bythos14 (plugin, installed separately)
 - [NoTrpDrm](https://github.com/Rinnegatamante/NoTrpDrm) by Rinnegatamante (plugin, installed separately, for trophies)
 
-vitaGL, vitaShaRK, SceShaccCgExt and pthread-embedded can be changed and the port linked again with them: `InfinityBladeII_Vita_v1.0_relink.zip`, beside each release, has the sources, the iOS loader as a library and the steps. The full licence texts are in `licenses/`.
+vitaGL, vitaShaRK, SceShaccCgExt and pthread-embedded can be changed and the port linked again with them: `InfinityBladeII_Vita_v1.0.1_relink.zip`, beside each release, has the sources, the iOS loader as a library and the steps. The full licence texts are in `licenses/`.
 
 The port's own code is released under the MIT licence (`LICENSE`).

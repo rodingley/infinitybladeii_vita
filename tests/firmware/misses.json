@@ -1,0 +1,14 @@
+[
+  {
+    "name": "The game importing a SceLibSsl function only 3.69 and later have (a sample): the port's own imports, read from its built .velf, must be on every firmware, or it doesn't load at all",
+    "imports_add": [["0x68D6C3FF", "0x16D7C7CA"]],
+    "must_say": [
+      "3.60: plugin import 0x68D6C3FF/0x16D7C7CA (SceLibSsl)",
+      "3.61: plugin import 0x68D6C3FF/0x16D7C7CA (SceLibSsl)",
+      "3.63: plugin import 0x68D6C3FF/0x16D7C7CA (SceLibSsl)",
+      "3.65: plugin import 0x68D6C3FF/0x16D7C7CA (SceLibSsl)",
+      "3.67: plugin import 0x68D6C3FF/0x16D7C7CA (SceLibSsl)",
+      "3.68: plugin import 0x68D6C3FF/0x16D7C7CA (SceLibSsl)"
+    ]
+  }
+]

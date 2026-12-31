@@ -13,7 +13,7 @@ include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
 
 set(VITA_APP_NAME "Infinity Blade II")
 set(VITA_TITLEID "INBL00002")
-set(VITA_VERSION "01.00")
+set(VITA_VERSION "01.01")
 # the version the auto-updater compares (src/config.h) must be the same one: 0.5 is 00.50, 1.0 is 01.00
 file(STRINGS ${CMAKE_SOURCE_DIR}/src/config.h PORT_VERSION REGEX "define PORT_VERSION")
 string(REGEX REPLACE ".*\"([0-9])[.]([0-9])[.]?([0-9]?)\".*" "0\\1.\\2\\3" PORT_VERSION "${PORT_VERSION}")
@@ -127,6 +127,19 @@ vita_create_vpk(InfinityBladeII.vpk ${VITA_TITLEID} eboot.bin
   ${LETTER_FILES}
   ${LIVEAREA}
 )
+
+# Every firmware homebrew runs on (3.60 to 3.74): what the two programs take from Sony's modules is there on each, read
+# from the firmwares' own files. Only where those files are (they are Sony's, and not in the repository)
+set(FIRMWARE_TOOLS "$ENV{HOME}/Downloads/vita-firmware/tools" CACHE PATH "the firmware check")
+if(EXISTS ${FIRMWARE_TOOLS}/check_firmwares.py)
+  add_custom_target(check_firmwares ALL
+    COMMAND python3 -B ${FIRMWARE_TOOLS}/check_firmwares.py --project ${CMAKE_SOURCE_DIR}
+            --elf ${CMAKE_BINARY_DIR}/infinitybladeii.elf.velf --elf ${CMAKE_BINARY_DIR}/ib_update_helper.velf --battery
+    COMMENT "Checking against every firmware")
+  add_dependencies(check_firmwares InfinityBladeII.vpk-vpk)
+else()
+  message(STATUS "No firmware check: ${FIRMWARE_TOOLS} isn't there")
+endif()
 
 # make send_data_card: the game's own files, read straight out of your IPA, onto the Vita's memory card (VitaShell's USB
 # mode, or the card in the Mac's reader); files already there at the same size are skipped. Finish with vitaeject.

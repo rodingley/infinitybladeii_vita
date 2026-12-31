@@ -95,6 +95,15 @@ int ib_touch_circle_near(float *x, float *y) {
   return 1;
 }
 
+/* the enemy's info is the last one: its button shows the player's own after it while this is set (SwordPC.ToggleBossPopup, which
+ * sets it again with the enemy's). SwordPlayer's flags are numbered in the order its script lists them */
+void ib_touch_info_last(void) {
+  uintptr_t p = player ? obj_at(player, "PlayerPawn") : 0;
+  int at = p ? ue_prop(p, "bShowPlayerInfo") : -1;
+  if (at >= 0)
+    ue_wr(p + at, ue_rd(p + at) & ~(1u << 26));
+}
+
 /* -- gold, potions and treasure */
 typedef struct {
   float at[3], f[3], r[3], u[3], t; /* its place, its three ways, and the tangent of half its width */

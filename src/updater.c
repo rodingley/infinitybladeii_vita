@@ -865,7 +865,7 @@ static int work_thread(SceSize args, void *argp) {
 
 /* the update is unpacked and the helper app installed: start it (it installs the update and starts the game again) and
  * close. The game takes seconds to close, and when the Vita opens another app over one that is still there it asks the
- * player "The following application will close." (test of 25 Dec 2026). So the helper's small program takes the game's
+ * player "The following application will close.". So the helper's small program takes the game's
  * place first (update.self), as the game does itself after its files are installed (setup.c), and starts the helper app:
  * it is gone at once, and nothing is asked, as when the helper starts the game again. It stands beside eboot.bin: the
  * Vita takes no program from a folder inside the app (8080201e, an invalid path) */

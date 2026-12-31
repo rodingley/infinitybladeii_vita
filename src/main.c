@@ -95,10 +95,9 @@ static const char bug_popup[] =
     "\x1b\xe2\x15\x00\x00\x00\x00\x00\x00\x01\x5d\x43\x00\x00\x1f"
     "Discord: rodingley\n"
     "Instagram: @rodingley\n"
-    "Send ux0:data/InfinityBladeII/log.txt"
+    "Send log.txt and log_prev.txt\nfrom ux0:data/InfinityBladeII"
     "\x00\x4a\x4a\x16\x06\xc4\x00\x00\xef\x43\x00\x00\x00\xef\x43\x00\x00\x00\xef\x43\x00\x00\x0b\x0b"
-    "\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b\x0b"
-    "\x0b\x0b\x0b";
+    "\x0b\x0b\x0b\x0b\x0b";
 _Static_assert(sizeof(bug_popup) == 168 + 1, "the script's own length");
 /* the pause menu's ClashMob, greyed out: the online battles' servers are gone. Where SwordPauseMenuScene.InitMenuScene makes it
  * grey, it makes it hidden, its icon too ("Bg", set just before as bShowChairStore is 0). The rest is never reached: the

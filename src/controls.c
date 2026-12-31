@@ -477,9 +477,11 @@ int ib_button_spot(uint32_t button, float *x, float *y) {
     aim.held = t;
     return 0;
   }
-  /* back closes the enemy's info, as its own button does */
-  if (button == ib_back_btn && fresh && ib_menus_is("SwordBossInfoPopupScene") && press(Z_BOSSINFO, x, y))
+  /* back closes the enemy's info by its own button, which would show the player's first */
+  if (button == ib_back_btn && fresh && ib_menus_is("SwordBossInfoPopupScene") && press(Z_BOSSINFO, x, y)) {
+    ib_touch_info_last();
     return hold_spot(button, *x, *y);
+  }
   /* the menus: confirm presses the highlighted button (menus.c); back presses the menu's own back button, or on the
    * pause menu carries on; START on the pause menu carries on (pressed again, as Sony's games close their pause menus) */
   if (button == ib_confirm_btn) {

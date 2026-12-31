@@ -16,7 +16,7 @@
  *    right the bottom ones when the item has no button.
  *  - The gems: the D-pad goes over the places for gems and the buttons. Confirm picks a gem up, the D-pad carries it,
  *    confirm lets it go and back puts it where it was. L and R choose the kind of item.
- *  - The arena's shop: up and down choose the item worn, L and R its upgrade. The prize wheel: confirm spins it. */
+ *  - The prize wheel: confirm spins it. */
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -121,8 +121,6 @@ static struct {
   uintptr_t kinds;      /* the items' kinds: a list of lists, side by side */
   uintptr_t gems, wheel;
   int grid;             /* the first places are the gems the player isn't wearing */
-  int shop;             /* the arena's shop */
-  float arrow[4][2];    /* the middles of its lists' arrows, 0 for none */
   int back;             /* its own back button, at: */
   float back_at[2];
   int n;
@@ -132,7 +130,7 @@ static struct {
 static uintptr_t focus;     /* the highlighted button */
 static float focus_r[4];    /* ... and where it was */
 static int chosen;          /* it is where the player put it, not where the port started it */
-static int in_items(void) { return m.list && !m.rows && !m.gems && !m.shop; } /* the inventory, the store, the credits */
+static int in_items(void) { return m.list && !m.rows && !m.gems; } /* the inventory, the store, the credits */
 static int by_touch;        /* a finger was the last thing used */
 static int confirm_ok = 1;  /* 0: confirm was held when the menu changed: it waits to be let go */
 static uintptr_t stack[16]; /* every open menu */
@@ -151,15 +149,13 @@ static int in(const char *const *t, const char *s) {
 static const char *const skip[] = {"GlobalBackBttn", "Pause_ResumeClick", "TouchProtect", "StartGameBttn", "ForceTouchGem",
                                    "HealBttn", NULL};
 /* where the highlight starts: the first of these that shows */
-static const char *const first[] = {"No", "Later", "Ok", "OK", "OkBttn", "NextBttn", "ContinueBttn", "Option2",
-                                    "Pause_CharacterBttn", "GameMode_SP", "ActionBttn", "StoreBttn", "AcceptStatsUpgrade",
-                                    "HealthLevelBttn", "EquipButton", "NextBloodline", "MpReadyBttn", NULL};
+static const char *const first[] = {"No", "Later", "Ok", "OK", "OkBttn", "NextBttn", "ContinueBttn", "Option1",
+                                    "Pause_CharacterBttn", "ActionBttn", "StoreBttn", "AcceptStatsUpgrade",
+                                    "HealthLevelBttn", "NextBloodline", NULL}; /* Option1: a lost fight's "Load Last Save", to fight again */
 /* the first two are closed before the screen they are on */
-static const char *const cancels[] = {"CloseCompareBttn", "CancelStatsUpgrade", "No", "Later", "GameMode_Back",
-                                      "GameCenter_Back", NULL};
+static const char *const cancels[] = {"CloseCompareBttn", "CancelStatsUpgrade", "No", "Later", "GameCenter_Back", NULL};
 
-static const char *const arrows[] = {"EquipUp", "EquipDown", "UpgradeUp", "UpgradeDown", NULL};
-static const char *const keep[] = {"ActionBttn", "StoreBttn", "EquipButton", NULL};
+static const char *const keep[] = {"ActionBttn", "StoreBttn", NULL};
 /* one of a class's own flags: they are numbered in the order its script lists them */
 static int flag(uintptr_t ob, const char *prop, int bit) {
   int at = ue_prop(ob, prop);
@@ -281,7 +277,7 @@ static void read_scene(uintptr_t scene) {
     char tag[32];
     float r[4], x, y;
     tag_of(ob, tag);
-    if (!m.shop && !m.list && ue_is(ob, "MobileMenuList") && !(ue_rd(ob + O_FLAGS) & HIDDEN)) {
+    if (!m.list && ue_is(ob, "MobileMenuList") && !(ue_rd(ob + O_FLAGS) & HIDDEN)) {
       if (ue_is(ob, "SwordGrabBagItemWheel")) {
         m.wheel = ob;
         continue;
@@ -323,11 +319,6 @@ static void read_scene(uintptr_t scene) {
       continue; /* the one that is open: nothing to press (over the gems it leads back to the items) */
     if (!(r[2] >= 16 && r[2] < 900 && r[3] >= 16) || !middle(r, &x, &y))
       continue; /* off the screen, or not a button's size */
-    int a = m.shop ? in(arrows, tag) : 0;
-    if (a) { /* they come and go: never highlighted, the buttons press them (shop_step) */
-      m.arrow[a - 1][0] = x, m.arrow[a - 1][1] = y;
-      continue;
-    }
     if (ue_is(ob, "SwordInventoryBttnItemAttrib"))
       continue; /* what an item gives: only read (its places for gems are the gems' screen's) */
     btn *b = add(ob, scene, tag, r);
@@ -343,7 +334,6 @@ static void read_menu(uintptr_t top) {
     return;
   m.scene = top;
   ue_class(top, m.cls, sizeof(m.cls));
-  m.shop = ue_is(top, "SwordMpEquipScene");
   read_scene(top);
   /* an item's screen and the gems' are the right half of the list's: a finger goes through to it (OnSceneTouch) */
   uintptr_t under = ue_is(top, "SwordItemListChildScene") ? obj_at(top, "ParentMenu") : 0;
@@ -721,33 +711,12 @@ static void items_step(int dx, int dy) {
   if ((x < 480 && (dy > 0 ? y < 100 : dy < 0 && y > 400)) || (!move(dx, dy) && dx < 0 && x >= 480))
     chosen = 0;
 }
-/* the arena's shop's buttons in turn, from left to right */
-static void turn(int d) {
-  btn *f = button(focus), *best = NULL;
-  float bk = 0;
-#define KEY(b) ((b)->r[0] * 4 + (b)->r[1])
-  for (int i = 0; f && i < m.n; i++) {
-    float key = KEY(&m.b[i]);
-    if (&m.b[i] != f && (key - KEY(f)) * d > 0 && (!best || (key - bk) * d < 0))
-      best = &m.b[i], bk = key;
-  }
-  if (best)
-    set_focus(best), chosen = 1;
-}
-/* the arena's shop: the next or previous of one of its two lists, by that list's own arrow */
-static void shop_step(int upgrades, int d) {
-  float *a = m.arrow[2 * upgrades + (d > 0)];
-  if (a[0] > 0)
-    tap(a[0], a[1]);
-}
 static void press(uint32_t b) {
   int dx = b == SCE_CTRL_LEFT ? -1 : b == SCE_CTRL_RIGHT, dy = b == SCE_CTRL_UP ? -1 : b == SCE_CTRL_DOWN,
       lr = b == SCE_CTRL_LTRIGGER ? -1 : b == SCE_CTRL_RTRIGGER;
   btn *f = button(focus);
   if (lr) {
-    if (m.shop)
-      shop_step(1, lr);
-    else if (m.kinds && !carry.scene)
+    if (m.kinds && !carry.scene)
       scroll_row(m.kinds, lr), chosen = m.gems ? chosen : 0;
     return;
   }
@@ -770,15 +739,11 @@ static void press(uint32_t b) {
     find_focus();
     if (!focus && m.n)
       set_focus(&m.b[0]), chosen = 1;
-    if (!m.list && !m.shop)
+    if (!m.list)
       return; /* the highlight shows first */
     f = button(focus);
   }
-  if (m.shop && dy)
-    shop_step(0, dy), chosen = 0; /* another item: the highlight is on its UPGRADE again */
-  else if (m.shop)
-    turn(dx);
-  else if (m.rows && f && f->row && dx &&
+  if (m.rows && f && f->row && dx &&
            (ue_is(f->row, "SwordOptionListSlider") || ue_is(f->row, "SwordOptionListBox"))) {
     keep_in_view(f);
     float y = f->r[1] + f->r[3] / 2; /* a slider: a step to that end of its track; else that way's arrow */
@@ -1062,7 +1027,7 @@ void ib_menus_poll(uintptr_t top, uintptr_t st, int n) {
   static uint32_t was_down;
   uint32_t confirm = SCE_CTRL_CROSS | SCE_CTRL_CIRCLE, way = pad_way(&pad), fresh = pad.buttons & ~was_down;
   was_down = pad.buttons;
-  if (!way && (m.kinds || m.shop))
+  if (!way && m.kinds)
     way = pad.buttons & SCE_CTRL_LTRIGGER ? SCE_CTRL_LTRIGGER : pad.buttons & SCE_CTRL_RTRIGGER;
   uint64_t t = sceKernelGetProcessTimeWide();
   if (pad.buttons || way)
