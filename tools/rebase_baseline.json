@@ -1,0 +1,242 @@
+{
+ "__TEXT,__const+0x0": {
+  "decision": "numbers",
+  "why": "UTF-16 text and 16-bit pairs; none of its 146 values starts a function or an object"
+ },
+ "__ZZNK37FTerrainVertexFactoryShaderParameters3SetEP7FShaderPK14FVertexFactoryRK10FSceneViewE24TessInterpDistanceValues": {
+  "decision": "numbers",
+  "why": "GL enums (0x8507/0x8508 stencil wrap ops, 0x8001 blend constant, 0x8ce0/0x8d00/0x8d20 framebuffer attachments), text bytes, and flag values 0x40 apart that start no function"
+ },
+ "__DATA,__const+0x0": {
+  "decision": "pointers",
+  "why": "UE3 vtables and class tables: 140,261 words match a function, string or symbol; the other 248 were read one by one: block descriptors, exception type tables, wide strings and tables of vtables, no numbers"
+ },
+ "__DATA,__data+0x0": {
+  "decision": "pointers",
+  "why": "function pointers, strings, globals and cfstrings; its few numbers are listed one by one as word: entries"
+ },
+ "__ZZN5FName16GetIsInitializedEvE14bIsInitialized": {
+  "decision": "pointers",
+  "why": "482 function pointers; its one number is listed as a word: entry"
+ },
+ "__ZZN23AnimationEncodingFormat11TimeToIndexERK13UAnimSequencefjiRiS3_E13AlphaCacheOut": {
+  "decision": "pointers",
+  "why": "315 matches and 15 pointers to tables 0x40 apart in __data and one in __const"
+ },
+ "__ZGVZN16FGameStringEvent7FactoryEvE5Event": {
+  "decision": "pointers",
+  "why": "937 matches and 2 pointers to vtables in __data"
+ },
+ "__ZGVZNK18UMaterialInterface15GetLightingGuidEvE8NullGuid": {
+  "decision": "pointers",
+  "why": "793 matches and 14 pointers to vtables in __data"
+ },
+ "__ZGVZN12HSplineProxy13StaticGetTypeEvE10StaticType": {
+  "decision": "pointers",
+  "why": "2,650 matches and 6 pointers to vtables in __data"
+ },
+ "__ZGVZN19UNavigationMeshBase10RemovePolyEP16FNavMeshPolyBaseE13AdjacentPolys": {
+  "decision": "pointers",
+  "why": "9,533 matches and the 29 names (wide strings) of the pixel format table"
+ },
+ "__ZGVZNK19FNULLSceneInterface27GetWindSources_RenderThreadEvE15NullWindSources": {
+  "decision": "pointers",
+  "why": "335 function pointers; its few numbers are listed one by one as word: entries"
+ },
+ "__ZZN22FNetControlMessageInfo16CheckInitializedEvE12bInitialized": {
+  "decision": "pointers",
+  "why": "7,408 matches, a list head that points at itself and a vtable; its few numbers are listed one by one as word: entries"
+ },
+ "word:0x9c447c": {
+  "decision": "numbers",
+  "why": "0x20000 beside 1, 1, 1: a size"
+ },
+ "word:0x9c6338": {
+  "decision": "numbers",
+  "why": "a table of powers of two from 0x800 up to 0x4000000"
+ },
+ "word:0x9c633c": {
+  "decision": "numbers",
+  "why": "a table of powers of two from 0x800 up to 0x4000000"
+ },
+ "word:0x9c6340": {
+  "decision": "numbers",
+  "why": "a table of powers of two from 0x800 up to 0x4000000"
+ },
+ "word:0x9c6344": {
+  "decision": "numbers",
+  "why": "a table of powers of two from 0x800 up to 0x4000000"
+ },
+ "word:0x9c6348": {
+  "decision": "numbers",
+  "why": "a table of powers of two from 0x800 up to 0x4000000"
+ },
+ "word:0x9c634c": {
+  "decision": "numbers",
+  "why": "a table of powers of two from 0x800 up to 0x4000000"
+ },
+ "word:0x9c6350": {
+  "decision": "numbers",
+  "why": "a table of powers of two from 0x800 up to 0x4000000"
+ },
+ "word:0x9c6354": {
+  "decision": "numbers",
+  "why": "a table of powers of two from 0x800 up to 0x4000000"
+ },
+ "word:0x9c6358": {
+  "decision": "numbers",
+  "why": "a table of powers of two from 0x800 up to 0x4000000"
+ },
+ "word:0x9c635c": {
+  "decision": "numbers",
+  "why": "a table of powers of two from 0x800 up to 0x4000000"
+ },
+ "word:0x9c65b0": {
+  "decision": "numbers",
+  "why": "among small counts (0x25f2, 0x1b7e, 0xc05, 0x360); starts no function"
+ },
+ "word:0x9f8740": {
+  "decision": "numbers",
+  "why": "small numbers beside 0x3, 0x1 and 1.0f (0x3f800000)"
+ },
+ "word:0x9f8748": {
+  "decision": "numbers",
+  "why": "small numbers beside 0x3, 0x1 and 1.0f (0x3f800000)"
+ },
+ "word:0xa04908": {
+  "decision": "numbers",
+  "why": "GL format IDs (BGRA, PVRTC, 4444) beside GL_RGBA (0x1908) and GL_UNSIGNED_BYTE (0x1401)"
+ },
+ "word:0xa04934": {
+  "decision": "numbers",
+  "why": "GL format IDs (BGRA, PVRTC, 4444) beside GL_RGBA (0x1908) and GL_UNSIGNED_BYTE (0x1401)"
+ },
+ "word:0xa04944": {
+  "decision": "numbers",
+  "why": "GL format IDs (BGRA, PVRTC, 4444) beside GL_RGBA (0x1908) and GL_UNSIGNED_BYTE (0x1401)"
+ },
+ "word:0xa04954": {
+  "decision": "numbers",
+  "why": "GL format IDs (BGRA, PVRTC, 4444) beside GL_RGBA (0x1908) and GL_UNSIGNED_BYTE (0x1401)"
+ },
+ "word:0xa04aa8": {
+  "decision": "numbers",
+  "why": "GL format IDs (BGRA, PVRTC, 4444) beside GL_RGBA (0x1908) and GL_UNSIGNED_BYTE (0x1401)"
+ },
+ "word:0xa04aac": {
+  "decision": "numbers",
+  "why": "GL format IDs (BGRA, PVRTC, 4444) beside GL_RGBA (0x1908) and GL_UNSIGNED_BYTE (0x1401)"
+ },
+ "value:0x7fe000": {
+  "decision": "numbers",
+  "why": "mask for a half float's mantissa: and with the value shifted left 13, turning a 16-bit float into a 32-bit one, 84 places"
+ },
+ "value:0x800013": {
+  "decision": "numbers",
+  "why": "bit mask of the space characters (tab, new line, return, space), tested with 1 << (character - 9), 2 places"
+ },
+ "value:0x808000": {
+  "decision": "numbers",
+  "why": "flag bits tested with tst against an object's flags word, 2 places"
+ },
+ "value:0x840010": {
+  "decision": "pointers",
+  "why": "start of a wide string in __const (a zero before it), passed to a function, 1 place"
+ },
+ "value:0x841000": {
+  "decision": "pointers",
+  "why": "start of a wide string in __const (a zero before it), passed to a function, 4 places"
+ },
+ "value:0x844b30": {
+  "decision": "pointers",
+  "why": "start of a wide string in __const (a zero before it), passed to a function, 1 place"
+ },
+ "value:0x860000": {
+  "decision": "pointers",
+  "why": "start of a wide string in __const (a zero before it), passed to a function, 2 places"
+ },
+ "value:0x880010": {
+  "decision": "pointers",
+  "why": "start of a wide string in __const (a zero before it), passed to a function, 1 place"
+ },
+ "value:0x890620": {
+  "decision": "pointers",
+  "why": "wide text in __const, copied 32 bytes at a time, 1 place"
+ },
+ "value:0x8a0000": {
+  "decision": "pointers",
+  "why": "start of a wide string in __const (a zero before it), passed to a function, 1 place"
+ },
+ "value:0x8a65b0": {
+  "decision": "pointers",
+  "why": "start of a wide string in __const (a zero before it), passed to a function, 3 places"
+ },
+ "value:0x8d24d0": {
+  "decision": "pointers",
+  "why": "start of a wide string in __const (a zero before it), passed to a function, 1 place"
+ },
+ "value:0x90a740": {
+  "decision": "pointers",
+  "why": "a __nl_symbol_ptr entry, read with ldr to get the function's address, 1 place"
+ },
+ "value:0x90ce50": {
+  "decision": "pointers",
+  "why": "a __nl_symbol_ptr entry, read with ldr to get the function's address, 1 place"
+ },
+ "value:0x90f560": {
+  "decision": "pointers",
+  "why": "a __nl_symbol_ptr entry, read with ldr to get the name's address, 3 places"
+ },
+ "value:0x93db90": {
+  "decision": "pointers",
+  "why": "start of a C++ class's virtual function table: two zero words, then functions; the code adds 8 to it, 2 places"
+ },
+ "value:0x951410": {
+  "decision": "pointers",
+  "why": "start of a C++ class's virtual function table: two zero words, then functions; the code adds 8 to it, 2 places"
+ },
+ "value:0x958940": {
+  "decision": "pointers",
+  "why": "start of a C++ class's virtual function table: two zero words, then functions; the code adds 8 to it, 3 places"
+ },
+ "value:0x97fa40": {
+  "decision": "pointers",
+  "why": "start of a C++ class's virtual function table: two zero words, then functions; the code adds 8 to it, 2 places"
+ },
+ "value:0x98967e": {
+  "decision": "numbers",
+  "why": "9,999,998: a path cost is compared with it to tell a blocked path, 3 places"
+ },
+ "value:0x98967f": {
+  "decision": "numbers",
+  "why": "9,999,999: one under the blocked path cost, compared with path costs, 7 places"
+ },
+ "value:0x989680": {
+  "decision": "numbers",
+  "why": "10,000,000: the path cost that means blocked: returned, stored or compared, 29 places"
+ },
+ "value:0x9dedb0": {
+  "decision": "pointers",
+  "why": "a __data entry that holds a function pointer, its address passed to a function, 1 place"
+ },
+ "value:0xa17020": {
+  "decision": "pointers",
+  "why": "a global vector in __bss the start-up code stores, 1 place"
+ },
+ "value:0xa19730": {
+  "decision": "pointers",
+  "why": "a global vector in __bss the start-up code stores, 1 place"
+ },
+ "value:0xa25a80": {
+  "decision": "pointers",
+  "why": "a global vector in __bss the start-up code stores, 1 place"
+ },
+ "value:0xab5b30": {
+  "decision": "pointers",
+  "why": "a class pointer in __common, read and tested for zero, as StaticClass does, 2 places"
+ },
+ "value:0xab8240": {
+  "decision": "pointers",
+  "why": "a global in __common, passed as an argument, 1 place"
+ }
+}

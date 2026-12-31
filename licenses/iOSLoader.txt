@@ -1,0 +1,19 @@
+iOS loader
+
+(c) 2026 rodi. All rights reserved.
+
+This is the library inside Infinity Blade II for PS Vita that runs the
+player's own copy of an iOS game on the PS Vita. Its source is not
+published. The library itself (libiosloader.a, in the relink kit beside
+each release) may be used, copied and shared unchanged, free of charge,
+to build or relink Infinity Blade II for PS Vita, with changed versions of
+the open-source libraries it is linked with too. You may change the port
+for your own use in that way, and reverse engineer it as far as needed to
+debug such changes.
+
+It must not be sold or used in other projects without rodi's permission.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. USE IT AT YOUR OWN RISK.
+
+It includes dr_mp3 (dr_mp3.txt) and tiny-AES-c (tiny-AES-c.txt).

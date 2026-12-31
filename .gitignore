@@ -1,0 +1,36 @@
+build/
+# rodi's own files (art tools, the manual's pages, release notes): never committed
+private/
+_to_delete/
+store_art/
+game_art/*
+# ...except what the build needs
+!game_art/livearea/
+game_art/livearea/*
+!game_art/livearea/bg.png
+!game_art/livearea/startgame.png
+!game_art/livearea/template.xml
+!game_art/icon/
+game_art/icon/*
+!game_art/start.png
+!game_art/start_button.svg
+!game_art/credit.png
+!game_art/button_letters/
+!game_art/icon/icon0.png
+rebase/*
+!rebase/rebase_1.3.5.bin
+__pycache__/
+*.pyc
+*.bak*
+.DS_Store
+._*
+*.vpk
+# ...except each release's VPK
+!release/InfinityBladeII.vpk
+# game files and libraries are never committed
+*.ipa
+*.xxx
+*.tfc
+*.zip
+*.a
+*.o

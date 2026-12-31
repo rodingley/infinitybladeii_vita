@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 51 51" width="408" height="408">
+<defs><clipPath id="in"><circle cx="25.5000" cy="25.5000" r="21.0000"/></clipPath>
+<filter id="wide" filterUnits="userSpaceOnUse" x="0" y="0" width="51" height="51"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="near" filterUnits="userSpaceOnUse" x="0" y="0" width="51" height="51"><feGaussianBlur stdDeviation="1.1"/></filter></defs>
+<circle cx="25.5000" cy="25.5000" r="21.0000" fill="none" stroke="#3FA9BE" stroke-width="5.4" filter="url(#near)"/>
+<circle cx="25.5000" cy="25.5000" r="21.0000" fill="#404040" fill-opacity=".8"/>
+<g clip-path="url(#in)"><circle cx="25.5000" cy="25.5000" r="21.0000" fill="none" stroke="#3FA9BE" stroke-width="9" stroke-opacity=".8" filter="url(#wide)"/></g>
+<circle cx="25.5000" cy="25.5000" r="21.0000" fill="none" stroke="#F2FFFF" stroke-width="3"/>
+<path transform="translate(25.5000 25.5000) scale(0.46569) translate(-50 -50)" d="M50 40.519L38.829 59.677H61.171ZM50 30.1L70.143 64.944H29.857Z" fill="#F2FFFF" fill-rule="evenodd"/>
+</svg>
