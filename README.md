@@ -97,6 +97,8 @@ sh $HOME/InfinityBladeII_Vita_v1.0.1_relink/relink.sh
 
 Then replace `eboot.bin` in the release VPK with the relink kit's `out/eboot.bin` (the VPK is a ZIP; its other files keep the trophies and the manual). Only the two CRC checks are skipped: the rebase table still has to match the executable.
 
+Do not pass `SOFTFP_ABI=1` to the relink kit's make: the softfp VitaSDK already converts float arguments for the GPU (`__vita_softfp_target_sceGxmSetViewport`), and vitaGL's `HAVE_SOFTFP_ABI` wrapper would then convert `sceGxmSetViewport`'s arguments a second time. The eboot still links and runs, but nothing is drawn (the screen stays on the loader's start-up picture).
+
 ### Publishing a new version
 
 1. Raise `PORT_VERSION` in `src/config.h` and `VITA_VERSION` in `CMakeLists.txt` (`"1.0.1"` and `"01.01"`, ...) and update the start-up screen's credit (`game_art/credit.png`).
